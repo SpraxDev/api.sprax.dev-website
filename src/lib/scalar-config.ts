@@ -1,8 +1,16 @@
 import { API_BASE } from '#lib/api.js';
 import type { Theme } from '#lib/state/theme.svelte.js';
+import type { createApiReference } from '@scalar/api-reference';
+
+/**
+ * A single-document config as `createApiReference` accepts it. Taken from the
+ * function itself because the package's exported `ApiReferenceConfiguration`
+ * lacks the per-source keys (like `agent`).
+ */
+type ScalarConfig = Exclude<Parameters<typeof createApiReference>[1], readonly unknown[]>;
 
 /** Config for the `@scalar/api-reference` instance on the docs page. */
-export function scalarConfig(effectiveTheme: Theme) {
+export function scalarConfig(effectiveTheme: Theme): ScalarConfig {
   return {
     url: `${API_BASE}/openapi.json`,
     // Scalar's dark mode is driven by the site's theme toggle — one source
@@ -13,10 +21,9 @@ export function scalarConfig(effectiveTheme: Theme) {
     // developer toolbar / Ask-AI chrome (not even on localhost)
     mcp: { disabled: true },
     hideClientButton: true,
-    showDeveloperTools: 'never' as const,
-    // Not in the public config type (yet), but honored at runtime:
-    // kills the Ask-AI agent button, which otherwise shows on localhost
-    ...{ agent: { disabled: true } },
+    showDeveloperTools: 'never',
+    // Kills the Ask-AI agent button, which otherwise shows on localhost
+    agent: { disabled: true },
     // Fonts are self-hosted by the site — don't fetch Scalar's CDN fonts
     withDefaultFonts: false,
     customCss: `

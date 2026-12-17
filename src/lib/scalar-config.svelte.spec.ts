@@ -8,10 +8,10 @@ import { page } from 'vitest/browser';
 
 /**
  * Guards the styling/config contract with `@scalar/api-reference` across
- * upgrades: Scalar honouring our CSS variables and hiding its own chrome is
- * a third-party promise, and some of it (`agent.disabled`) isn't even in the
- * public config type. Rendered against a local fixture so the suite stays
- * offline and independent of the live OpenAPI document.
+ * upgrades: the config type only proves the keys exist — Scalar honouring
+ * our CSS variables and hiding its own chrome is a runtime promise. Rendered
+ * against a local fixture so the suite stays offline and independent of the
+ * live OpenAPI document.
  */
 const FIXTURE = {
   openapi: '3.1.0',
